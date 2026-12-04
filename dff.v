@@ -1,5 +1,5 @@
 module dff(
-    input Default,
+    //input Default, //Not needed remanate I think 
     input D,
     input clk,
     input reset,
@@ -7,12 +7,12 @@ module dff(
 );
 
     initial begin
-        Q <= Default;
+        Q <= 0;
     end
 
     always @(posedge clk, posedge reset) begin
         if (reset)
-            Q <= Default;
+            Q <= 0;
         else
             Q <= D;
     end
