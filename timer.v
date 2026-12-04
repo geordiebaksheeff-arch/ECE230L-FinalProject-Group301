@@ -11,11 +11,15 @@ module timer(
 //not sure on how the reset should work. One for the modulo and one for the button. Will work on it later - GB
 //load might just be the load_value AND load. Lecture slides show something I think we can use - GB
 
+
+//will need to clean up later - GB
 wire [5:0] out;
 wire modReset;
 
-//will need to clean up later - GB
-wire [5:0] qWire; //wire for Q state for each dff might replace entirly with out - GB
+//wire to carry a reset signal to all
+wire internalResetCarry;
+assign internalResetCarry = modReset | rst;
+
 wire [5:0] adderY; //adder output sum wire
 wire [5:0] carryWire; //adder carry wire
 
@@ -27,7 +31,7 @@ generate
     .D(adderY[0]),
     .clk(clk),
     .reset(rst),
-    .Q(qWire[0])
+    .Q(out[0])
     );
     for(i = 1; i < 6; i = i + 1) //total of 6 dff made
     begin
@@ -35,7 +39,7 @@ generate
         .D(adderY[i]),
         .clk(clk),
         .reset(rst),
-        .Q(qWire[i])
+        .Q(out[i])
         );
     end
 endgenerate
@@ -44,7 +48,7 @@ endgenerate
 generate
     full_adder lsb_stopAdder(
         .Cin(0),
-        .A(qWire[0]),
+        .A(out[0]),
         .B(en), //enable acts as a carry in to add
         .Y(adderY[0]),
         .Cout(carryWire[0])
@@ -53,7 +57,7 @@ generate
     begin
         full_adder stopAdder(
         .Cin(carryWire[i - 1]),
-        .A(qWire[i]),
+        .A(out[i]),
         .B(en), //zero after the first
         .Y(adderY[i]),
         .Cout(carryWire[i])
@@ -64,5 +68,6 @@ endgenerate
 //Modulo check for reset
 
 assign modReset = out[0] & out[1] & out[3] & out[4] & out[5]; //Again should tick on the 59th tick
+assign out = state;
 
 endmodule

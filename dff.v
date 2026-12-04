@@ -8,12 +8,12 @@ module dff(
 );
 
     initial begin
-        Q <= 0;
+        Q <= 1'b0;
     end
 
     always @(posedge clk, posedge reset) begin
         if (reset)
-            Q <= 0;
+            Q <= 1'b0;
         else
             Q <= D;
     end
