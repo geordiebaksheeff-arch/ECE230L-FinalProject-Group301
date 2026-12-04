@@ -60,6 +60,14 @@ stopwatch StopWatch(
 
 //Timer Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
+timer timer(
+    .clk(clk_1Hz),
+    .rst(btnc),
+    .en(en_timer),
+    .load(),
+    .load_value(load_value[5:0]),
+    .state()
+);
 
 
 endmodule

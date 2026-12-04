@@ -12,7 +12,8 @@ wire modReset;
 
 //AND
 
-assign modReset = out[0] & out[1] & out[3] & out[4] & out[5];
+assign modReset = out[0] & out[1] & out[3] & out[4] & out[5]; //Reset signal sent at 59th tick
+
 
    
 endmodule
