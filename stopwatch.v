@@ -6,19 +6,17 @@ module stopwatch(
     output [5:0] state     //6-bits to represent the highest number 59
 );
 
-//not sure on how the reset should work. One for the modulo and one for the button. Will work on it later - GB
-
-wire [5:0] out;
+wire [5:0] out; //Q output carry wire
 wire [5:0] adderY; //adder output sum wire
 wire [5:0] carryWire; //adder carry wire
 wire modReset; //Carries the modulo reset signal which triggers at 59
 
-//count/load mux that sits in front of the DFF from our lectures.
+//count/load mux that sits in front of the D input
 wire [5:0] dInput;
-assign dInput = modReset ? 6'b000000 : adderY;
+assign dInput = modReset ? 6'b000000 : adderY; //Switch between 0 and the adderY for each D input if modReset is tripped.
 
+//Using generate to create adders and DFFs
 genvar i;
-
 generate
 
     dff stopLSB_Dff(
@@ -44,7 +42,7 @@ generate
     full_adder lsb_stopAdder(
         .Cin(0),
         .A(out[0]),
-        .B(en), //enable acts as a carry in to add
+        .B(en), //enable acts as a carry in to add. If zero, every other DFF and adder holds current values
         .Y(adderY[0]),
         .Cout(carryWire[0])
     );
@@ -60,13 +58,8 @@ generate
     end
 endgenerate
 
-
-
 //Modulo check for reset
-
 assign modReset = out[0] & out[1] & out[3] & out[4] & out[5]; //Reset signal sent at 59th tick
 assign state = out;
-
-
    
 endmodule

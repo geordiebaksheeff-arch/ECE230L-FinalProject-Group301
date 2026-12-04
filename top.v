@@ -48,9 +48,9 @@ wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in time
 wire en_Stopwatch = ~mode & run;    //Set enable signal for stopwatch
 wire en_timer = mode & run;     //Set enable signal for timer
 wire [5:0] stopwatch_State;
-assign led[8:3] = stopwatch_State;
+assign led[8:3] = stopwatch_State; //leds for current stopwatch state
 wire [5:0] timer_State;
-assign led[15:10] = timer_State;
+assign led[15:10] = timer_State; //leds for current timer state
 
 //A multiplex for if the display should use the timer or stopwatch values
 wire [5:0] mux_Display;
@@ -69,7 +69,7 @@ stopwatch StopWatch(
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
 timer timer(
     .clk(clk_1Hz),
-    .rst(btnc),
+    .rst(btnC),
     .en(en_timer),
     .load(load), //Just load? -GB
     .load_value(load_value[5:0]),
@@ -78,8 +78,6 @@ timer timer(
 
 
 /* TODO LIST - GB
-Proper implement stopwatch and timer functions
-Implement the switch for what the 7 seg dis outputs (timer or stopwatch)
 A proper readme detailing the project. Nothing special.
 Optional:
 Implement a minute modulo for timer and stopwatch. Add them to the 7 seg dis
