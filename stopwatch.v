@@ -7,9 +7,9 @@ module stopwatch(
 );
 
 wire [5:0] out;
-wire [5:0] qWire;
-wire [5:0] adderY;
-wire [5:0] carryWire;
+wire [5:0] qWire; //wire for Q state for each dff
+wire [5:0] adderY; //adder output sum wire
+wire [5:0] carryWire; //adder carry wire
 wire modReset;
 
 genvar i;
@@ -47,7 +47,7 @@ generate
         full_adder stopAdder(
         .Cin(carryWire[i - 1]),
         .A(qWire[i]),
-        .B(en),
+        .B(0), //should be zero after the first
         .Y(adderY[i]),
         .Cout(carryWire[i])
     );
