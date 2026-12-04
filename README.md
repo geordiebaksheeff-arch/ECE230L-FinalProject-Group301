@@ -1,4 +1,4 @@
-Quick note for anyone inspecing the comments. RussianStorm is Geordie Baksheeff's personal GitHub Account. Forgot to log out of it when I was committing the changes to the repo.
+Quick note for anyone inspecing the comments. RussianStorm is Geordie Baksheeff's personal GitHub Account. Forgot to change my default git setting in VS code.
 
 # Final Project for ECE 230L Fa26 Group 301
 ## Names
