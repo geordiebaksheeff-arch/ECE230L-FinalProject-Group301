@@ -70,4 +70,14 @@ timer timer(
 );
 
 
+/* TODO LIST - GB
+Proper implement stopwatch and timer functions
+Implement the switch for what the 7 seg dis outputs (timer or stopwatch)
+A proper readme detailing the project. Nothing special.
+Optional:
+Implement a minute modulo for timer and stopwatch. Add them to the 7 seg dis
+Hour implementation? Maybe make it a real clock? Seconds would need to be kicked off the display for this mode
+*/
+
+
 endmodule
