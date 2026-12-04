@@ -11,28 +11,28 @@ module stopwatch(
 wire [5:0] out;
 wire [5:0] adderY; //adder output sum wire
 wire [5:0] carryWire; //adder carry wire
-wire modReset; //Resets the modulo to zero, or it should - GB
+wire modReset; //Carries the modulo reset signal which triggers at 59
 
-//wire to carry a reset signal to all
-wire internalResetCarry;
-assign internalResetCarry = modReset | rst;
+//count/load mux that sits in front of the DFF from our lectures.
+wire [5:0] dInput;
+assign dInput = modReset ? 6'b000000 : adderY;
 
 genvar i;
 
 generate
 
     dff stopLSB_Dff(
-    .D(adderY[0]),
+    .D(dInput[0]),
     .clk(clk),
-    .reset(internalResetCarry),
+    .reset(rst),
     .Q(out[0])
     );
     for(i = 1; i < 6; i = i + 1) //total of 6 dff made
     begin
         dff stopDff(
-        .D(adderY[i]),
+        .D(dInput[i]),
         .clk(clk),
-        .reset(internalResetCarry),
+        .reset(rst),
         .Q(out[i])
         );
     end
@@ -65,7 +65,7 @@ endgenerate
 //Modulo check for reset
 
 assign modReset = out[0] & out[1] & out[3] & out[4] & out[5]; //Reset signal sent at 59th tick
-assign out = state;
+assign state = out;
 
 
    

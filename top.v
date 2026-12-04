@@ -47,8 +47,10 @@ wire load   = sw[2];        // 1 = load value from load_value into timer counter
 wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in timer)
 wire en_Stopwatch = ~mode & run;    //Set enable signal for stopwatch
 wire en_timer = mode & run;     //Set enable signal for timer
-wire [5:0] stopwatch_State = led[8:3];
-wire [5:0] timer_State = led[15:10];
+wire [5:0] stopwatch_State;
+assign led[8:3] = stopwatch_State;
+wire [5:0] timer_State;
+assign led[15:10] = timer_State;
 
 //A multiplex for if the display should use the timer or stopwatch values
 wire [5:0] mux_Display;
