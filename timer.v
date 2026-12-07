@@ -14,7 +14,7 @@ wire [5:0] carryWire; //adder carry wire
 
 //Following block checks if at zero already and if so disables the adders
 wire isZero;
-assign isZero = out == 6'd59;
+assign isZero = out == 6'd0;
 wire adderEN;
 assign adderEN = isZero ? 1'b0 : en; //Sets the adders B input to 1 if EN is 1 and the current value store is not zero
 

@@ -30,13 +30,14 @@ initial begin
 end
 
 //Seven Segment Display Interface
-seven_segment_inf seven_segment_inf_inst (.clk(clk), .rst(btnC), .count(count) , .anode(an), .segs(seg));
+seven_segment_inf seven_segment_inf_inst (.clk(clk), .rst(btnC), .count(count) , .min_count(minCount), .anode(an), .segs(seg));
 /********************************/
 
 /******** UNCOMMENT & UPDATE THIS SECTION ********/
 //wire "count" feeds in count value to seven segment display. This should be a 6-bit value
 //This will decide if seven segment display shows stopwatch count or timer count
 wire [5:0] count = mux_Display;
+wire [5:0] minCount = min_Mux_Display;
 
 /******** UPDATE THIS SECTION ********/
 /******* INITIALIZE STOPWATCH AND TIMER MODULE ***********/
@@ -46,7 +47,9 @@ wire run    = sw[1];        // 0 = pause (circuit holds it state), 1 = run (coun
 wire load   = sw[2];        // 1 = load value from load_value into timer counter, 0 = do nothing
 wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in timer)
 
-
+wire [5:0] min_load_value = sw[9:4]; //minute load value
+wire [5:0] minStopwatchState;
+wire [5:0] minTimerState;
 
 wire en_Stopwatch = ~mode & run;    //Set enable signal for stopwatch
 wire en_timer = mode & run;     //Set enable signal for timer
@@ -59,13 +62,17 @@ assign led[15:10] = timer_State; //leds for current timer state
 wire [5:0] mux_Display;
 assign mux_Display[5:0] = mode ? timer_State[5:0] : stopwatch_State[5:0];
 
+wire [5:0] min_Mux_Display;
+assign min_Mux_Display[5:0] = mode ? minTimerState[5:0] : minStopwatchState[5:0];
+
 //Stopwatch Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
 stopwatch StopWatch(
     .clk(clk_1Hz),
     .rst(btnC),
     .en(en_Stopwatch),
-    .state(stopwatch_State[5:0])
+    .state(stopwatch_State[5:0]),
+    .minState(minStopwatchState[5:0])
 );
 
 //Timer Module Instance
