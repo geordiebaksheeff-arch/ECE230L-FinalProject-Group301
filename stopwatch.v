@@ -59,7 +59,7 @@ generate
 endgenerate
 
 //Modulo check for reset
-assign modReset = out[0] & out[1] & out[3] & out[4] & out[5]; //Reset signal sent at 59th tick
+assign modReset = en & (out == 6'd59); //Reset signal sent at 59th tick
 assign state = out;
    
 endmodule
