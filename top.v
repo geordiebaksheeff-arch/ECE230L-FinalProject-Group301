@@ -45,6 +45,9 @@ wire mode   = sw[0];        // 0 = stopwatch, 1= timer
 wire run    = sw[1];        // 0 = pause (circuit holds it state), 1 = run (counter increments/decrements)
 wire load   = sw[2];        // 1 = load value from load_value into timer counter, 0 = do nothing
 wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in timer)
+
+
+
 wire en_Stopwatch = ~mode & run;    //Set enable signal for stopwatch
 wire en_timer = mode & run;     //Set enable signal for timer
 wire [5:0] stopwatch_State;

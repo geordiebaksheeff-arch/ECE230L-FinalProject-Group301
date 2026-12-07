@@ -9,7 +9,6 @@ module timer(
 );
 
 wire [5:0] out; //Q output wires
-wire modReset; //Carries the modulo reset signal which triggers at 59
 wire [5:0] adderY; //adder output sum wire
 wire [5:0] carryWire; //adder carry wire
 
@@ -17,11 +16,11 @@ wire [5:0] carryWire; //adder carry wire
 wire isZero;
 assign isZero = ~out[0] & ~out[1] & ~out[2] & ~out[3] & ~out[4] & ~out[5];
 wire adderEN;
-assign adderEN = isZero ? 0 : en;
+assign adderEN = isZero ? 0 : en; //Sets the adders B input to 1 if EN is 1 and the current value store is not zero
 
 //count/load mux that sits in front of the DFF from our lectures.
 wire [5:0] dInput;
-assign dInput = load ? load_value : adderY; //Bypass for loading new values
+assign dInput = load ? load_value : adderY; //Bypass for loading new values. One bus for all 6 positions
 
 //Using generate to create adders and DFFs
 genvar i;
@@ -45,6 +44,7 @@ generate
 endgenerate
 
 //adders for counter
+//Uses basic binary subtraction to subtract 1 from the current count each clock edge rise
 generate
     full_adder lsb_timerAdder(
         .Cin(0),

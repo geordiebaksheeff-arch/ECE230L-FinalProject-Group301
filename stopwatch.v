@@ -51,7 +51,7 @@ generate
         full_adder stopAdder(
         .Cin(carryWire[i - 1]),
         .A(out[i]),
-        .B(0), //zero after the first
+        .B(0), //zero after the first, adding not subtracting
         .Y(adderY[i]),
         .Cout(carryWire[i])
     );
