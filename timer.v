@@ -14,9 +14,9 @@ wire [5:0] carryWire; //adder carry wire
 
 //Following block checks if at zero already and if so disables the adders
 wire isZero;
-assign isZero = ~out[0] & ~out[1] & ~out[2] & ~out[3] & ~out[4] & ~out[5];
+assign isZero = out == 6'd59;
 wire adderEN;
-assign adderEN = isZero ? 0 : en; //Sets the adders B input to 1 if EN is 1 and the current value store is not zero
+assign adderEN = isZero ? 1'b0 : en; //Sets the adders B input to 1 if EN is 1 and the current value store is not zero
 
 //count/load mux that sits in front of the DFF from our lectures.
 wire [5:0] dInput;
