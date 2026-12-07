@@ -2,6 +2,9 @@ module seven_segment_inf (
     input clk,              // 100 MHz clock
     input rst,
     input [5:0] count,     // 0-59 seconds
+    //student code
+    input [5:0] min_count,
+    //end of student
     output [3:0] anode,
     output reg [6:0] segs
 );
@@ -27,6 +30,12 @@ wire [3:0] ones;
 assign tens = count / 10;
 assign ones = count % 10;
 
+//student code
+wire [3:0] min_tens;
+wire [3:0] min_ones;
+
+assign min_tens = min_count / 10;
+assign min_ones = min_count % 10;
 
 // 3. Scanner (digit select)
 reg [1:0] an_cnt;
