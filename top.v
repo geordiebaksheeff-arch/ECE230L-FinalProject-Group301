@@ -37,7 +37,7 @@ seven_segment_inf seven_segment_inf_inst (.clk(clk), .rst(btnC), .count(count) ,
 //wire "count" feeds in count value to seven segment display. This should be a 6-bit value
 //This will decide if seven segment display shows stopwatch count or timer count
 wire [5:0] count = mux_Display;
-wire [5:0] minCount = min_Mux_Display;
+wire [5:0] minCount = min_Mux_Display; //minute count feed to display
 
 /******** UPDATE THIS SECTION ********/
 /******* INITIALIZE STOPWATCH AND TIMER MODULE ***********/

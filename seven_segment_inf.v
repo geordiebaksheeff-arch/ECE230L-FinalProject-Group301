@@ -58,8 +58,8 @@ always @(*) begin
     case(anode)
         4'b1110: selected = ones;   // rightmost
         4'b1101: selected = tens;
-        4'b1011: selected = min_ones;  // blank
-        4'b0111: selected = min_tens;  // blank
+        4'b1011: selected = min_ones;  // student code minutes one position
+        4'b0111: selected = min_tens;  // student code minutes tens position leftmost
         default: selected = 4'd15;
     endcase
 end
