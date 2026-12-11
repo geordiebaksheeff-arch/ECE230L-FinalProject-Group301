@@ -83,7 +83,9 @@ timer timer(
     .en(en_timer),
     .load(load), //Just load? -GB
     .load_value(load_value[5:0]),
-    .state(timer_State[5:0])
+    .minLoadValue(min_load_value[5:0]),
+    .state(timer_State[5:0]),
+    .minState(minTimerState[5:0])
 );
 
 

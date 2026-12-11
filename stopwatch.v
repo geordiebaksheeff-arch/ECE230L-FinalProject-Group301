@@ -72,7 +72,7 @@ wire [5:0] minAdderY;
 wire [5:0] minCarryOut;
 
 wire minModReset;
-assign minModReset = en & (out == 6'd59);
+assign minModReset = en & (minOut == 6'd59);
 
 assign minDInput = minModReset ? 6'b000000 : minAdderY; //Switch between 0 and the adderY for each D input if modReset is tripped.
 

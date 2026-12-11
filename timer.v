@@ -78,7 +78,7 @@ endgenerate
 
 wire minCheck = (minOut != 6'd0) & en;
 
-assign modReset = minCheck & (out == 6'd59); //Reset signal sent at 59th tick
+assign modReset = minCheck & (out == 6'd0); //Reset signal sent at zero
 assign state = out;
 
 
@@ -90,9 +90,10 @@ wire [5:0] minCarryOut;
 
 wire minIsZero;
 assign minIsZero = minOut == 6'd0;
+wire interMinEn = modReset & minIsZero;
 
 wire minAdderEn;
-assign minAdderEn = minIsZero ? 1'b0 : en; //checks if zero and enables subtraction if not true and en signal is recived.
+assign minAdderEn = interMinEn ? 1'b0 : en; //checks if zero and enables subtraction if not true and en signal is recived.
 
 //DFF with an AND between minIsZero and it's q not equal to 1. If true this is the last minute and the seconds should be reset, else don't reset.
 
