@@ -36,6 +36,7 @@ wire [3:0] min_ones;
 
 assign min_tens = min_count / 10;
 assign min_ones = min_count % 10;
+//end of student
 
 // 3. Scanner (digit select)
 reg [1:0] an_cnt;

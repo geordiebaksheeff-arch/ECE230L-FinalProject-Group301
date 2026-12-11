@@ -4,8 +4,7 @@ module stopwatch(
     input rst,
     input en,
     output [5:0] state,     //6-bits to represent the highest number 59
-
-    output [5:0] minState
+    output [5:0] minState //minute state
 );
 
 wire [5:0] out; //Q output carry wire
@@ -66,13 +65,13 @@ assign state = out;
 
 
 //minute
-wire [5:0] minDInput;
-wire [5:0] minOut;
-wire [5:0] minAdderY;
-wire [5:0] minCarryOut;
+wire [5:0] minDInput; //min D input
+wire [5:0] minOut; //min DFF output
+wire [5:0] minAdderY; //min adder Y output
+wire [5:0] minCarryOut; //min adder carry
 
-wire minModReset;
-assign minModReset = en & (minOut == 6'd59);
+wire minModReset; //resets at 59 minutes and if en and modReset are true
+assign minModReset = en & (minOut == 6'd59) & modReset;
 
 assign minDInput = minModReset ? 6'b000000 : minAdderY; //Switch between 0 and the adderY for each D input if modReset is tripped.
 

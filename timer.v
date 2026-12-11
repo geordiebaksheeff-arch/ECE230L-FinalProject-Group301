@@ -16,6 +16,7 @@ module timer(
 wire [5:0] out; //Q output wires
 wire [5:0] adderY; //adder output sum wire
 wire [5:0] carryWire; //adder carry wire
+wire modReset; //needed here for minute timer
 
 //Following block checks if at zero already and if so disables the adders
 wire isZero;
@@ -23,14 +24,11 @@ assign isZero = out == 6'd0;
 wire adderEN;
 assign adderEN = isZero ? 1'b0 : en; //Sets the adders B input to 1 if EN is 1 and the current value store is not zero
 
-//count/load mux that sits in front of the DFF from our lectures.
+//two mux that either pass the load, adderY, or reset the timer's seconds.
 wire [5:0] interMuxWire;
 wire [5:0] dInput;
-assign interMuxWire = modReset ? 6'd59 : adderY;
-assign dInput = load ? load_value : interMuxWire; //Bypass for loading new values. One bus for all 6 positions
-
-//add a case switch mux here. Load and minReset triggers for the switch. LSB is minReset
-//00 = AdderY in. 01 = Load 59? 10 = load values. 11 = load values again.
+assign interMuxWire = modReset ? 6'd59 : adderY; //if the mod reset is triggered set to top of the minute. Passes value to next mux.
+assign dInput = load ? load_value : interMuxWire; //Bypass for loading new values. One bus for all 6 positions.
 
 
 //Using generate to create adders and DFFs
@@ -60,7 +58,7 @@ generate
     full_adder lsb_timerAdder(
         .Cin(0),
         .A(out[0]),
-        .B(adderEN), //enable acts as a carry in to add
+        .B(adderEN), //enable causes subtraction
         .Y(adderY[0]),
         .Cout(carryWire[0])
     );
@@ -76,27 +74,23 @@ generate
     end
 endgenerate
 
-wire minCheck = (minOut != 6'd0) & en;
-
-assign modReset = minCheck & (out == 6'd0); //Reset signal sent at zero
+wire minCheck = (minOut != 6'd0) & en; //checks if minutes are not at zero and enable is on.
+assign modReset = minCheck & (out == 6'd0); //Reset signal sent at zero and if the above is also true.
 assign state = out;
 
 
 //minute
-wire [5:0] minDInput;
-wire [5:0] minOut;
-wire [5:0] minAdderY;
-wire [5:0] minCarryOut;
+wire [5:0] minDInput; //min Dinput
+wire [5:0] minOut; //min DFF output
+wire [5:0] minAdderY; //minute adderY
+wire [5:0] minCarryOut; //Carry out for the min adder
 
-wire minIsZero;
+wire minIsZero; //checks if minutes are at zero
 assign minIsZero = minOut == 6'd0;
 wire interMinEn = modReset & minIsZero;
 
 wire minAdderEn;
-assign minAdderEn = interMinEn ? 1'b0 : en; //checks if zero and enables subtraction if not true and en signal is recived.
-
-//DFF with an AND between minIsZero and it's q not equal to 1. If true this is the last minute and the seconds should be reset, else don't reset.
-
+assign minAdderEn = modReset ? en : 1'b0; //checks if zero and enables subtraction if not true and en signal is recived. Uses the modReset in seconds.
 assign minDInput = load ? minLoadValue : minAdderY; //Switch between 0 and the minAdderY for each D input if modReset is tripped.
 
 
@@ -125,7 +119,7 @@ generate
     full_adder lsb_minTimerAdder(
         .Cin(0),
         .A(minOut[0]),
-        .B(minAdderEn), //enable acts as a carry in to add
+        .B(minAdderEn), //enable causes subtraction
         .Y(minAdderY[0]),
         .Cout(minCarryOut[0])
     );

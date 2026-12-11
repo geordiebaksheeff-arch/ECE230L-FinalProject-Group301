@@ -48,8 +48,8 @@ wire load   = sw[2];        // 1 = load value from load_value into timer counter
 wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in timer)
 
 wire [5:0] min_load_value = sw[9:4]; //minute load value
-wire [5:0] minStopwatchState;
-wire [5:0] minTimerState;
+wire [5:0] minStopwatchState; //minute stopwatch state
+wire [5:0] minTimerState; //minute timer state
 
 wire en_Stopwatch = ~mode & run;    //Set enable signal for stopwatch
 wire en_timer = mode & run;     //Set enable signal for timer
@@ -62,7 +62,7 @@ assign led[15:10] = timer_State; //leds for current timer state
 wire [5:0] mux_Display;
 assign mux_Display[5:0] = mode ? timer_State[5:0] : stopwatch_State[5:0];
 
-wire [5:0] min_Mux_Display;
+wire [5:0] min_Mux_Display; //carries the minutes from either the timer or stopwatch to display
 assign min_Mux_Display[5:0] = mode ? minTimerState[5:0] : minStopwatchState[5:0];
 
 //Stopwatch Module Instance
@@ -87,14 +87,6 @@ timer timer(
     .state(timer_State[5:0]),
     .minState(minTimerState[5:0])
 );
-
-
-/* TODO LIST - GB
-A proper readme detailing the project. Nothing special.
-Optional:
-Implement a minute modulo for timer and stopwatch. Add them to the 7 seg dis
-Hour implementation? Maybe make it a real clock? Seconds would need to be kicked off the display for this mode
-*/
 
 
 endmodule
